@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trust-before-run"
+version = "1.0.0"
+description = "Pre-flight security and trust audit for codebases before you run them"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Security Audit Tool Contributors"}
+]
+keywords = ["security", "audit", "static-analysis", "vulnerability", "malware", "scanning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = []
+
+[project.optional-dependencies]
+full = [
+    "pip-audit>=2.6.0",
+    "safety>=2.3.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+tbr = "security_audit.cli:main"
+trust-before-run = "security_audit.cli:main"
+security-audit = "security_audit.cli:main"
+
+[project.urls]
+
+Homepage = "https://github.com/<YOUR_GITHUB_USERNAME>/trust-before-run"
+Documentation = "https://github.com/<YOUR_GITHUB_USERNAME>/trust-before-run#readme"
+Repository = "https://github.com/<YOUR_GITHUB_USERNAME>/trust-before-run"
+
+[tool.setuptools]
+packages = ["security_audit"]
+
+[tool.setuptools.package-dir]
+"" = "."
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

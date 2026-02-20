@@ -1,0 +1,81 @@
+version: "1.0"
+rules:
+  # Example 1: Block dangerous imports
+  - name: "no_dangerous_imports"
+    description: "Block imports of dangerous functions like eval, exec, compile"
+    severity: "HIGH"
+    pattern: "import.*(eval|exec|compile|__import__)"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 2: Require type hints for security-critical functions
+  - name: "require_type_hints_security"
+    description: "Require type hints for functions handling credentials or authentication"
+    severity: "MEDIUM"
+    pattern: "def.*(credential|auth|token|password|secret).*:"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 3: Prevent raw SQL queries
+  - name: "no_raw_sql"
+    description: "Prevent raw SQL queries that could lead to SQL injection"
+    severity: "CRITICAL"
+    pattern: "execute.*['\"].*(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE)"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 4: Require timeout on HTTP requests
+  - name: "require_http_timeout"
+    description: "Require timeout parameter on HTTP requests"
+    severity: "MEDIUM"
+    pattern: "(httpx|requests)\\.(get|post|put|delete|patch)\\([^)]*\\)"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 5: Block hardcoded credentials
+  - name: "no_hardcoded_credentials"
+    description: "Block hardcoded API keys, tokens, or passwords"
+    severity: "CRITICAL"
+    pattern: "(api_key|api_token|password|secret|token)\\s*[:=]\\s*['\"][^'\"]{10,}['\"]"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 6: Require SSL verification
+  - name: "require_ssl_verification"
+    description: "Require SSL verification for HTTPS requests"
+    severity: "HIGH"
+    pattern: "verify\\s*=\\s*False"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 7: Block dangerous file operations
+  - name: "no_dangerous_file_ops"
+    description: "Block file operations with user-controlled paths without validation"
+    severity: "HIGH"
+    pattern: "open\\([^)]*['\"].*\\.\\./"
+    file_path: "**/*.py"
+    check_type: "regex"
+
+  # Example 8: Require input validation
+  - name: "require_input_validation"
+    description: "Require validation for user input in security-critical functions"
+    severity: "MEDIUM"
+    pattern: "def.*(input|user_input|request\\.(get|post)).*:"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 9: Block shell=True in subprocess
+  - name: "no_shell_true"
+    description: "Block subprocess calls with shell=True"
+    severity: "CRITICAL"
+    pattern: "subprocess\\.(run|call|Popen).*shell\\s*=\\s*True"
+    file_pattern: "**/*.py"
+    check_type: "regex"
+
+  # Example 10: Require error handling
+  - name: "require_error_handling"
+    description: "Require try/except blocks for file and network operations"
+    severity: "LOW"
+    pattern: "(open|httpx|requests)\\.(get|post)"
+    file_pattern: "**/*.py"
+    check_type: "regex"

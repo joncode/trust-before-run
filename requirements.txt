@@ -1,0 +1,12 @@
+# Core dependencies (optional - tool works without these)
+# Install for enhanced features:
+
+# Dependency vulnerability scanning
+pip-audit>=2.6.0
+safety>=2.3.0
+
+# Custom rules support
+pyyaml>=6.0
+
+# Optional: For better code transformations (if enhancing fix suggestions)
+# libcst>=1.1.0
